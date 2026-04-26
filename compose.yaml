@@ -1,0 +1,16 @@
+services:
+    foscam_snapper:
+        container_name: foscam_snapper
+        image: foscam_snapper:latest
+        volumes: 
+            - /home/ubuntu/pictures:/root/output
+        environment:
+            - FOSCAM_IP=192.168.0.1
+            - PORT=88
+            - USER=foscam_user
+            - PASS=foscam_pass
+            - OUTPUT_DIR=/root/output
+            - TZ=Europe/Warsaw
+            - PTZ_NAME=scene01
+            - UPLOAD_TO_PCLOUD=true
+            - PCLOUD_OUTPUT_DIR=pictures
